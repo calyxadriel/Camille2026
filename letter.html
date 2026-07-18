@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Final Letter to Camille</title>
+    <style>
+        :root {
+            --gold: #f1c40f;
+            --gold-glow: rgba(241, 196, 15, 0.3);
+            --panel-bg: rgba(255, 255, 255, 0.04);
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #0e040f 0%, #1e081c 50%, #0e040f 100%);
+            color: #ffffff;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- THE LETTER SHEET CARD --- */
+        .letter-container {
+            background: var(--panel-bg);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px;
+            width: 100%;
+            max-width: 650px;
+            box-sizing: border-box;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            margin-top: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* --- THE BACK BUTTON STYLE --- */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            color: #a4b0be;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            padding: 6px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.02);
+            transition: all 0.3s ease;
+        }
+        .back-btn:hover {
+            color: var(--gold);
+            border-color: var(--gold);
+            background: rgba(241, 196, 15, 0.05);
+        }
+
+        h1 {
+            color: var(--gold);
+            text-align: center;
+            font-size: 1.8rem;
+            margin-top: 0;
+            text-shadow: 0 0 15px var(--gold-glow);
+        }
+
+        .letter-content {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #f1f2f6;
+            white-space: pre-line;
+            border-left: 4px solid var(--gold);
+            padding-left: 20px;
+            margin-bottom: 30px;
+        }
+
+        /* --- ACTION BAR BUTTON LAYOUT --- */
+        .ig-action-bar {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 25px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 30px;
+            padding: 15px 0 10px 0;
+        }
+
+        .action-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .heart-btn {
+            background: none;
+            border: none;
+            color: #cccccc;
+            font-size: 32px;
+            cursor: pointer;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .comment-icon {
+            font-size: 26px;
+            line-height: 1;
+        }
+
+        .badge-count {
+            font-size: 14px;
+            font-weight: bold;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 2px 8px;
+            border-radius: 12px;
+        }
+
+        .ig-likes-display {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: #f1f2f6;
+        }
+
+        /* --- COMMENT SYSTEM BOXES --- */
+        .comment-section {
+            margin-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 20px;
+        }
+
+        .comment-form-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        .comment-input {
+            flex: 1;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 10px 15px;
+            color: #ffffff;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .comment-input::placeholder {
+            color: #747d8c;
+        }
+
+        .comment-submit {
+            background: linear-gradient(45deg, #f99f1b, #e1306c, #833ab4);
+            border: none;
+            color: #ffffff;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .comment-list-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .comment-bubble {
+            background: rgba(255,255,255,0.06);
+            padding: 12px 16px;
+            border-radius: 18px;
+            font-size: 14px;
+            align-self: flex-start;
+            max-width: 90%;
+            word-break: break-word;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .comment-author {
+            font-weight: bold;
+            color: var(--gold);
+            margin-bottom: 4px;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- COMMENT ACTIONS ROW --- */
+        .comment-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 6px;
+            font-size: 11px;
+            color: #a4b0be;
+        }
+
+        .comment-action-btn {
+            background: none;
+            border: none;
+            color: #a4b0be;
+            cursor: pointer;
+            padding: 0;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .comment-action-btn:hover {
+            color: #ffffff;
+        }
+
+        .inline-heart {
+            font-size: 12px;
+        }
+
+        /* --- STATIC FOOTER SWAY DECORATIONS --- */
+        .petal-container {
+            width: 100%;
+            max-width: 650px;
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 2;
+        }
+        .static-petal {
+            font-size: 24px;
+            opacity: 0.5;
+            animation: gentleSway 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes gentleSway {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-10px) rotate(15deg); }
+        }
+
+        /* --- SURPRISE ALERT POPUP BANNER --- */
+        .surprise-alert {
+            position: fixed;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(45deg, #f99f1b, #e1306c, #833ab4);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            font-weight: bold;
+            font-size: 16px;
+            text-align: center;
+            z-index: 999;
+            transition: top 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            white-space: nowrap;
+        }
+        .surprise-alert.show {
+            top: 20px;
+        }
+
+        /* --- CONFETTI ANIMATION EFFECT --- */
+        .confetti {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background-color: #f00;
+            top: -10px;
+            z-index: 998;
+            border-radius: 50%;
+            animation: fall linear forwards;
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="surprise-banner" class="surprise-alert">
+        🎉 Congrats! You now have 1M heart reacts ❤️
+    </div>
+
+    <div class="letter-container">
+        
+        <a href="main.html" class="back-btn">← Back</a>
+
+        <h1>To My Beautiful Wife, Camille ✉️</h1>
+        
+        <div class="letter-content">Dearest mommy,
+
+I wanted to write you something truly unique this year to tell you how much you mean to me. You are not only an extraordinary wife, but the most loving and wonderful mom to Calyx. 
+
+Thank you for bringing so much light, warmth, and joy into our lives every single day. I hope this special page reminds you of how deeply you are appreciated and loved.
+
+We are so grateful for your endless patience, for the laughter you bring into our lives, and for everything you do for us—both the big things and the quiet, unseen moments.
+
+Cheers to celebrating you today and creating many more beautiful memories together.
+
+Happy Happy Birthday, mommy! We loveyou ❤️ 
+
+
+Love,
+Daddy and Calyx 💕</div>
+
+        <div class="ig-action-bar">
+            <div class="action-item">
+                <button class="heart-btn" id="love-btn" onclick="addHeartLove()">❤</button>
+                <span class="badge-count" id="heart-badge">999.9K</span>
+            </div>
+            <div class="action-item">
+                <div class="comment-icon">💬</div>
+                <span class="badge-count" id="comment-badge">1</span>
+            </div>
+        </div>
+
+        <div class="ig-likes-display">
+            Liked by Camille and <span id="likes-text-counter">999,990</span> others
+        </div>
+
+        <div class="comment-section">
+            <form class="comment-form-box" onsubmit="saveNewComment(); return false;">
+                <input type="text" id="letter-input" class="comment-input" placeholder="Write a comment as Camille..." autocomplete="off">
+                <button type="submit" class="comment-submit">➔</button>
+            </form>
+            
+            <div id="saved-comments-output" class="comment-list-container">
+                <div class="comment-bubble">
+                    <div class="comment-author">Adrian</div>
+                    <div>I love you mommy ❤️😘</div>
+                    
+                    <div class="comment-actions">
+                        <span>Just now</span>
+                        <button type="button" class="comment-action-btn inline-heart" onclick="toggleCommentHeart(this)">❤ Like</button>
+                        <button type="button" class="comment-action-btn" onclick="focusCommentInput()">Reply</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="petal-container">
+        <span class="static-petal">🌸</span>
+        <span class="static-petal">🌹</span>
+        <span class="static-petal">🌸</span>
+        <span class="static-petal">🌹</span>
+        <span class="static-petal">🌸</span>
+    </div>
+
+    <script>
+        var heartTotalCount = 999990;
+        var commentTotalCount = 1; 
+        var surpriseTriggered = false;
+
+        function addHeartLove() {
+            var heartButton = document.getElementById('love-btn');
+            var heartBadge = document.getElementById('heart-badge');
+            var likesDisplay = document.getElementById('likes-text-counter');
+
+            heartTotalCount = heartTotalCount + 1;
+            heartButton.style.color = "#ff3333";
+
+            // If it hits or passes 1 Million
+            if (heartTotalCount >= 1000000) {
+                heartBadge.innerText = "1M";
+                likesDisplay.innerText = heartTotalCount.toLocaleString();
+                
+                // Trigger the celebration exactly once when reaching 1M
+                if (!surpriseTriggered) {
+                    surpriseTriggered = true;
+                    triggerSurpriseCelebration();
+                }
+            } else {
+                // Formatting for below 1M
+                heartBadge.innerText = (heartTotalCount / 1000).toFixed(1) + "K";
+                likesDisplay.innerText = heartTotalCount.toLocaleString();
+            }
+        }
+
+        // Creates full-screen confetti drops and pulls down the banner message
+        function triggerSurpriseCelebration() {
+            var banner = document.getElementById('surprise-banner');
+            banner.classList.add('show');
+
+            // Spawn 80 pieces of moving confetti particles
+            for (var i = 0; i < 80; i++) {
+                var confettiPiece = document.createElement('div');
+                confettiPiece.className = 'confetti';
+                
+                // Set random positions, colors, and speeds
+                confettiPiece.style.left = Math.random() * 100 + 'vw';
+                confettiPiece.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                confettiPiece.style.animationDelay = (Math.random() * 1.5) + 's';
+                
+                var colors = ['#f1c40f', '#e1306c', '#833ab4', '#4a90e2', '#2ecc71', '#ff4757'];
+                confettiPiece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confettiPiece.style.width = Math.random() * 6 + 6 + 'px';
+                confettiPiece.style.height = confettiPiece.style.width;
+                
+                document.body.appendChild(confettiPiece);
+            }
+
+            // Slide the banner back up safely after 6 seconds
+            setTimeout(function() {
+                banner.classList.remove('show');
+            }, 6000);
+        }
+
+        function saveNewComment() {
+            var textInputField = document.getElementById('letter-input');
+            var outputContainer = document.getElementById('saved-comments-output');
+            var commentBadge = document.getElementById('comment-badge');
+            var rawText = textInputField.value;
+
+            if (rawText && rawText.replace(/\s/g, "") !== "") {
+                commentTotalCount = commentTotalCount + 1;
+                commentBadge.innerText = commentTotalCount;
+
+                var newBubble = document.createElement('div');
+                newBubble.className = 'comment-bubble';
+                newBubble.innerHTML = '<div class="comment-author">Camille</div><div>' + rawText + '</div>';
+
+                outputContainer.appendChild(newBubble);
+                textInputField.value = "";
+            }
+        }
+
+        function toggleCommentHeart(buttonElement) {
+            if (buttonElement.style.color === "rgb(255, 51, 51)") {
+                buttonElement.style.color = "#a4b0be";
+            } else {
+                buttonElement.style.color = "#ff3333";
+            }
+        }
+
+        function focusCommentInput() {
+            var inputField = document.getElementById('letter-input');
+            inputField.focus();
+            inputField.placeholder = "Reply to Adrian...";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Queen, Camille</title>
+    <style>
+        :root {
+            --gold: #f1c40f;
+            --gold-glow: rgba(241, 196, 15, 0.3);
+            --panel-bg: rgba(255, 255, 255, 0.04);
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #0e040f 0%, #1e081c 50%, #0e040f 100%);
+            background-size: 400% 400%;
+            animation: romanticPulse 12s ease infinite;
+            color: #ffffff;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        @keyframes romanticPulse {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .petal-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        .petal {
+            position: absolute;
+            background: linear-gradient(to bottom right, #ff7675, #d63031);
+            border-radius: 50% 0 50% 50%;
+            opacity: 0.6;
+            animation: fall linear infinite;
+        }
+        .petal:nth-child(1) { width: 15px; height: 12px; left: 10%; animation-duration: 7s; animation-delay: 0s; }
+        .petal:nth-child(2) { width: 18px; height: 14px; left: 30%; animation-duration: 9s; animation-delay: 2s; }
+        .petal:nth-child(3) { width: 12px; height: 10px; left: 50%; animation-duration: 6s; animation-delay: 1s; }
+        .petal:nth-child(4) { width: 20px; height: 16px; left: 70%; animation-duration: 10s; animation-delay: 3s; }
+        .petal:nth-child(5) { width: 14px; height: 11px; left: 85%; animation-duration: 8s; animation-delay: 1.5s; }
+
+        @keyframes fall {
+            0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(105vh) translateX(80px) rotate(360deg); opacity: 0; }
+        }
+
+        header h1 {
+            font-size: 2.3rem;
+            color: var(--gold);
+            margin: 25px 0 5px 0;
+            text-align: center;
+            text-shadow: 0 0 15px var(--gold-glow);
+        }
+
+        header .subtitle {
+            color: #a4b0be;
+            font-size: 1.1rem;
+            margin: 0;
+            text-align: center;
+        }
+
+        .intro-banner {
+            background: linear-gradient(135deg, rgba(241, 196, 15, 0.1) 0%, rgba(255,255,255,0.01) 100%);
+            border: 1px solid rgba(241, 196, 15, 0.3);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            max-width: 750px;
+            width: 100%;
+            margin: 30px 0;
+            box-sizing: border-box;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .intro-banner p {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #f1f2f6;
+            margin: 0;
+            font-weight: 500;
+        }
+
+        .trail-container {
+            width: 100%;
+            max-width: 750px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .surprise-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 30px;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            position: relative;
+            display: block; 
+            text-decoration: none; 
+        }
+
+        .surprise-card:hover {
+            border-color: var(--gold);
+        }
+
+        .click-cover {
+            padding: 30px 0;
+        }
+
+        .cover-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .cover-text {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--gold);
+            letter-spacing: 1.5px;
+            margin: 0 0 5px 0;
+        }
+
+        .hidden-content {
+            display: none;
+            opacity: 0;
+            transform: scale(0.96);
+            transition: opacity 0.4s ease;
+            position: relative;
+        }
+
+        /* --- STABLE CLOSE BUTTON STYLE --- */
+        .close-btn {
+            position: absolute;
+            top: -15px;
+            right: -10px;
+            color: #a4b0be;
+            font-size: 22px;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 5px 10px;
+            user-select: none;
+            z-index: 10;
+        }
+        .close-btn:hover {
+            color: #ff4757;
+        }
+
+        .surprise-card.revealed .click-cover { 
+            display: none !important; 
+        }
+        .surprise-card.revealed .hidden-content {
+            display: block !important;
+            opacity: 1 !important;
+            transform: scale(1) !important;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        @media (max-width: 600px) { .gallery-grid { grid-template-columns: 1fr; } }
+        
+        .gallery-grid img {
+            width: 100%; height: 220px; object-fit: cover; border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.1); background-color: #131524;
+        }
+
+        .gifts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        @media (max-width: 600px) { .gifts-grid { grid-template-columns: 1fr; } }
+        
+        .gift-item {
+            background: rgba(0,0,0,0.2); padding: 20px; border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .gift-item img {
+            width: 100%; height: 160px; object-fit: cover; border-radius: 10px; 
+            margin-bottom: 12px; border: 1px solid rgba(255, 255, 255, 0.1); background-color: #131524;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="petal-container">
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+    </div>
+
+    <header>
+        <h1>Happy Birthday, mommy ✨</h1>
+        <p class="subtitle">To my beautiful wife and Calyx's amazing mom</p>
+    </header>
+
+    <div class="intro-banner">
+        <p>"Welcome to your personal birthday dashboard! I built this page just for you to say happy birthday and say thank you for everything you do for our family every single day." 💝</p>
+    </div>
+
+    <div class="trail-container">
+
+        <!-- STEP 1: INTERACTIVE PHOTOS -->
+        <div class="surprise-card" id="my-album-card" onclick="this.classList.add('revealed')">
+            <div class="click-cover">
+                <div class="cover-icon">📸</div>
+                <p class="cover-text">TAP TO REVEAL OUR ALBUM</p>
+                <p style="margin:0; color:#747d8c; font-size:13px;">Take a look at our favorite shared moments</p>
+            </div>
+            <div class="hidden-content">
+                <div class="close-btn" onclick="event.stopPropagation(); document.getElementById('my-album-card').classList.remove('revealed');">✕</div>
+                
+                <h3 style="color: var(--gold); margin-top: 0; font-size: 18px; margin-bottom: 20px;">Our Precious Memories ❤️</h3>
+                <div class="gallery-grid">
+                    <img src="photo1.png" alt="Memory 1">
+                    <img src="photo2.png" alt="Memory 2">
+                    <img src="photo3.png" alt="Memory 3">
+                    <img src="photo4.png" alt="Memory 3">
+                    <img src="photo5.png" alt="Memory 3">
+                    <img src="photo6.png" alt="Memory 3">
+                    <img src="photo7.png" alt="Memory 3">
+                    <img src="photo8.png" alt="Memory 3">
+                    <img src="photo9.png" alt="Memory 3">
+                    <img src="photo10.png" alt="Memory 3">
+                    <img src="photo11.png" alt="Memory 3">
+                    <img src="photo12.png" alt="Memory 3">
+                    <img src="photo13.png" alt="Memory 3">
+                    <img src="photo14.png" alt="Memory 3">
+                    <img src="photo15.png" alt="Memory 3">
+                    <img src="photo16.png" alt="Memory 3">
+                    <img src="photo17.png" alt="Memory 3">
+                    <img src="photo18.png" alt="Memory 3">
+                    <img src="photo19.png" alt="Memory 3">
+                    <img src="photo20.png" alt="Memory 3">
+                    <img src="photo21.png" alt="Memory 3">
+                    <img src="photo22.png" alt="Memory 3">
+                    <img src="photo23.png" alt="Memory 3">
+                    <img src="photo24.png" alt="Memory 3">
+                    <img src="photo25.png" alt="Memory 3">
+                    <img src="photo26.png" alt="Memory 3">
+                    <img src="photo27.png" alt="Memory 3">
+                    <img src="photo28.png" alt="Memory 3">
+                    <img src="photo29.png" alt="Memory 3">
+                    <img src="photo30.png" alt="Memory 3">
+                    <img src="photo31.png" alt="Memory 3">
+                    <img src="photo32.png" alt="Memory 3">
+                    <img src="photo33.png" alt="Memory 3">
+                    <img src="photo34.png" alt="Memory 3">
+                    <img src="photo35.png" alt="Memory 3">
+                    <img src="photo36.png" alt="Memory 3">
+                    <img src="photo37.png" alt="Memory 3">
+                    <img src="photo38.png" alt="Memory 3">
+                    <img src="photo39.png" alt="Memory 3">
+                    <img src="photo40.png" alt="Memory 3">
+                    <img src="photo41.png" alt="Memory 3">
+                    <img src="photo42.png" alt="Memory 3">
+                    <img src="photo43.png" alt="Memory 3">
+                    <img src="photo44.png" alt="Memory 3">
+                    <img src="photo45.png" alt="Memory 3">
+                    <img src="photo46.png" alt="Memory 3">
+                    <img src="photo47.png" alt="Memory 3">
+                    <img src="photo48.png" alt="Memory 3">
+                    <img src="photo49.png" alt="Memory 3">        
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 2: INTERACTIVE GIFTS -->
+        <div class="surprise-card" id="my-surprise-card" onclick="this.classList.add('revealed')">
+            <div class="click-cover">
+                <div class="cover-icon">💝</div>
+                <p class="cover-text">TAP TO UNWRAP SURPRISES</p>
+                <p style="margin:0; color:#747d8c; font-size:13px;">See what we picked out for you</p>
+            </div>
+            <div class="hidden-content">
+                <div class="close-btn" onclick="event.stopPropagation(); document.getElementById('my-surprise-card').classList.remove('revealed');">✕</div>
+                
+<h3 style="color: var(--gold); margin-top: 0; font-size: 18px; margin-bottom: 20px;">For Our Amazing Mom and Wife</h3>
+<div class="gifts-grid">
+    <div class="gift-item">
+        <!-- Added style attribute to the image below -->
+        <img src="cake.jpg" alt="Cake" style="width: 100%; height: 200px; object-fit: contain;">
+        <h4 style="margin: 0; font-size: 14px; color: #ffffff;"> </h4>
+
+<p style="margin: 3px 0 0 0; color: #a4b0be; font-size: 12px;"> </p>
+</div>
+<div class="gift-item">
+    <!-- Added style attribute to the flowers image below -->
+    <img src="flowers.jpg" alt="Flowers" style="width: 100%; height: 200px; object-fit: contain;">
+    <h4 style="margin: 0; font-size: 14px; color: #ffffff;"> </h4>
+
+
+                        <p style="margin: 3px 0 0 0; color: #a4b0be; font-size: 12px;"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 3: LINK TO PRIVATE ENVELOPE (UPDATED PATH LINK TO LETTER.HTML) -->
+        <a class="surprise-card" href="letter.html" target="_blank">
+            <div class="click-cover" style="padding: 30px 0;">
+                <div class="cover-icon">✉️</div>
+                <p class="cover-text">READ ME 💝</p>
+                <p style="margin:0; color:#747d8c; font-size:13px;">Click to open a private message in a new window</p>
+            </div>
+        </a>
+
+    </div>
+
+    <div class="petal-container">
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+    </div>
+
+</body>
+</html>
